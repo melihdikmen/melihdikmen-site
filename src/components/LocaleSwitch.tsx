@@ -19,7 +19,7 @@ export function LocaleSwitch({ locale, label, short }: { locale: Locale; label: 
           document.cookie = `locale=${other}; path=/; max-age=31536000; samesite=lax`;
         } catch {}
       }}
-      className="icon-btn"
+      className="ob"
     >
       {short}
     </Link>

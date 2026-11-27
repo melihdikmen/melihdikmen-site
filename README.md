@@ -17,18 +17,20 @@ Tüm içerik `src/data/` altında, kod değişikliği gerekmez:
 
 | Dosya | İçerik |
 |---|---|
-| `src/data/profile.ts` | ad, e-posta, konum, site adresi, CV yolu, sosyal linkler, hero başlığı, hakkımda metni |
-| `src/data/experience.ts` | zaman çizelgesi (tarihler `YYYY-AA`, `end` boşsa "Bugün") |
-| `src/data/projects.ts` | proje kartları, teknolojiler, App Store / Play / GitHub linkleri, görsel |
-| `src/data/skills.ts` | yetenekler (Mobil, Backend, Veritabanı, Araçlar) |
-| `src/data/posts.ts` | yazılar; boşsa bölüm gizlenir |
+| `src/data/profile.ts` | ad, e-posta, başlık, alt metin, konum, fotoğraf, site adresi, CV yolları, sosyal linkler |
+| `src/data/aiProjects.ts` | AI projeleri; boş `problem`, `tech`, `link` alanları sitede gösterilmez |
+| `src/data/projects.ts` | mobil ve diğer projeler, mağaza ve GitHub linkleri, önceki projeler |
+| `src/data/experience.ts` | deneyim (tarihler `YYYY-AA`, `end` boşsa "Bugün") |
+| `src/data/skills.ts` | yetenek grupları |
+| `src/data/education.ts` | eğitim ve sertifika |
 
 Metin alanları `{ tr: "...", en: "..." }` şeklinde iki dilli. Arayüz metinleri `src/i18n/tr.ts` ve `src/i18n/en.ts` içinde.
 
 ### Yapılacaklar
-- `projects.ts` içindeki mağaza linklerini ekle; istersen `public/projects/` altına görsel koyup `image` alanına yaz.
+- `projects.ts` içindeki mağaza linklerini ve `aiProjects.ts` içindeki eksik alanları ekle.
+- Fotoğrafı `public/` altına koyup `profile.ts` içindeki `photo` alanına yaz.
 - `profile.ts` içindeki `siteUrl` değerini gerçek domainle değiştir.
-- CV'nin kaynağı `scripts/cv/cv.html`; metni orada düzenleyip `./scripts/cv/build-cv.sh` ile `public/cv/Melih-Dikmen-CV.pdf` dosyasını yeniden üret (headless Chrome kullanır).
+- AI/FDE CV'lerinin kaynağı `scripts/cv/build-cv.mjs`; düzenleyip `node scripts/cv/build-cv.mjs` ile yeniden üret. Mobil CV hazır PDF olarak `public/cv/` altında durur.
 
 ## İletişim formu
 
@@ -50,7 +52,7 @@ src/
   app/api/contact/     iletişim formu
   app/sitemap.ts       app/robots.ts
   proxy.ts             / → /tr veya /en yönlendirmesi (Accept-Language + cookie)
-  components/          Header, Hero, About, Experience, Projects, Skills, Blog, Contact, Footer
+  components/          Portfolio (tek sayfa), ContactForm, LocaleSwitch
   data/                içerik
   i18n/                sözlükler
 ```

@@ -28,46 +28,45 @@ export function ContactForm({ dict, email }: { dict: Dictionary; email: string }
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-7">
-      <div className="grid gap-7 sm:grid-cols-2">
-        <label className="grid gap-2">
+    <form onSubmit={onSubmit} className="form">
+      <div className="form-row">
+        <label>
           <span className="label">{dict.contact.name}</span>
           <input id="contact-name" name="name" required autoComplete="name" className="field" />
         </label>
-        <label className="grid gap-2">
+        <label>
           <span className="label">{dict.contact.email}</span>
           <input id="contact-email" name="email" type="email" required autoComplete="email" className="field" />
         </label>
       </div>
-      <label className="grid gap-2">
+      <label>
         <span className="label">{dict.contact.message}</span>
-        <textarea id="contact-message" name="message" required minLength={10} rows={5} className="field resize-y" />
+        <textarea id="contact-message" name="message" required minLength={10} rows={5} className="field" />
       </label>
       {/* Honeypot */}
       <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
-        <button type="submit" id="contact-submit" disabled={state === "sending"} className="btn btn-acid">
+      <div className="form-actions">
+        <button type="submit" id="contact-submit" disabled={state === "sending"} className="ob fill">
           {state === "sending" ? dict.contact.sending : dict.contact.send}
-          <span aria-hidden>→</span>
         </button>
-        <span className="text-[14px] text-ink-2">
+        <span className="muted">
           {dict.contact.orMail}{" "}
-          <a href={`mailto:${email}`} className="u font-semibold text-ink">
+          <a href={`mailto:${email}`} className="u">
             {email}
           </a>
         </span>
       </div>
 
-      <p role="status" aria-live="polite" className="min-h-[1.5rem] text-[14px] font-medium">
-        {state === "sent" && <span className="inline-block border-2 border-ink bg-acid px-3 py-1.5 text-[#0b0b0b]">{dict.contact.sent}</span>}
+      <p role="status" aria-live="polite" className="form-status">
+        {state === "sent" && dict.contact.sent}
         {state === "error" && (
-          <span className="inline-block border-2 border-ink bg-hot px-3 py-1.5 text-[#0b0b0b]">
+          <>
             {dict.contact.error}{" "}
-            <a href={`mailto:${email}`} className="underline">
+            <a href={`mailto:${email}`} className="u">
               {email}
             </a>
-          </span>
+          </>
         )}
       </p>
     </form>

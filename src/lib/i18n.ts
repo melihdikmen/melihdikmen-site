@@ -5,6 +5,11 @@ export function t(value: Localized, locale: Locale): string {
   return value[locale];
 }
 
+/** 63 → "%63" / "63%" */
+export function formatPercent(value: number, locale: Locale): string {
+  return locale === "tr" ? `%${value}` : `${value}%`;
+}
+
 /** "2023-07" → "Tem 2023" / "Jul 2023" */
 export function formatMonth(value: string, locale: Locale): string {
   const [y, m] = value.split("-").map(Number);

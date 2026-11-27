@@ -1,21 +1,14 @@
 import type { Localized } from "@/i18n/config";
 
-export type ProjectStatus = "live" | "beta" | "wip" | "internal";
-export type Platform = "ios" | "android" | "web" | "desktop";
+export type ProjectStatus = "live" | "beta" | "wip";
 
 export type Project = {
   slug: string;
   name: string;
-  /** Uygulama ikonunda ve telefon ekranında kullanılan kısa ad; boşsa `name`. */
-  short?: string;
-  status: ProjectStatus;
+  status?: ProjectStatus;
   description: Localized;
   tech: string[];
-  /** Uygulamanın çalıştığı platformlar; kartta mağaza rozeti olarak görünür. */
-  platforms: Platform[];
-  /** public/projects/ altındaki görsel. Boş bırakılırsa otomatik kapak üretilir. */
-  image?: string;
-  /** Kapak rengi (görsel yoksa). */
+  /** İkon rengi. */
   accent: string;
   links: {
     appStore?: string;
@@ -25,18 +18,35 @@ export type Project = {
   };
 };
 
-export const projects: Project[] = [
+/** Mobile Products bölümü. */
+export const mobileProducts: Project[] = [
+  {
+    slug: "streetshelf",
+    name: "StreetShelf",
+    status: "live",
+    description: { tr: "Mahalle ölçeğinde eşya paylaşım ağı", en: "Neighbourhood-scale item sharing network" },
+    tech: ["React Native", "Expo Router", "Supabase", "pgTAP"],
+    accent: "#374151",
+    links: { web: "https://streetshelf.app", github: "https://github.com/melihdikmen/streetshelf" },
+  },
+  {
+    slug: "vouch",
+    name: "Vouch: Turnover Proof",
+    description: { tr: "Kısa dönem kiralık ev sahipleri için çevrimdışı temizlik ve devir takibi", en: "Offline cleaning and turnover tracking for short-term rental hosts" },
+    tech: ["React Native", "Expo", "RevenueCat"],
+    accent: "#1b2436",
+    links: { web: "https://vouchapp.melihdikmen.com" },
+  },
+];
+
+/** Mobile Products altındaki diğer projeler. */
+export const otherProjects: Project[] = [
   {
     slug: "param",
     name: "Param",
-    status: "live",
-    description: {
-      tr: "Lisanslı e-para kuruluşu Param'ın dijital cüzdanı: kartlar, para transferi, fatura ödemesi, kampanyalar. 2023'te React Native ile sıfırdan başlattım, ana katkıcısıyım.",
-      en: "The digital wallet of licensed e-money institution Param: cards, transfers, bill payments, campaigns. Started it from scratch with React Native in 2023; primary contributor since.",
-    },
-    tech: ["React Native", "TypeScript", "Redux Toolkit", "Firebase", "Sentry", "CodePush"],
-    platforms: ["ios", "android"],
-    accent: "#E8541E",
+    description: { tr: "Dijital cüzdan", en: "Digital wallet" },
+    tech: ["React Native", "TypeScript"],
+    accent: "#c2410c",
     links: {
       // TODO: Param uygulamasının App Store ve Google Play adreslerini ekle.
     },
@@ -44,95 +54,29 @@ export const projects: Project[] = [
   {
     slug: "bip",
     name: "Turkcell BiP",
-    short: "BiP",
-    status: "live",
-    description: {
-      tr: "Turkcell'in milyonlarca kullanıcısı olan mesajlaşma ve arama uygulaması. VoIP ekibinde Jitsi Meet tabanlı gerçek zamanlı görüşme özelliklerini entegre ettim ve özelleştirdim.",
-      en: "Turkcell's messaging and calling app with millions of users. In the VoIP team I integrated and customised Jitsi Meet based real-time calling features.",
-    },
-    tech: ["React Native", "Redux", "Jitsi Meet", "WebRTC"],
-    platforms: ["ios", "android"],
-    accent: "#1D4ED8",
+    description: { tr: "Mesajlaşma ve görüntülü arama", en: "Messaging and video calls" },
+    tech: ["React Native", "WebRTC"],
+    accent: "#1d4ed8",
     links: {
       // TODO: BiP mağaza adreslerini ekle.
     },
   },
   {
-    slug: "vouch",
-    name: "Vouch",
-    status: "beta",
-    description: {
-      tr: "Kısa dönem kiralama ev sahipleri için offline-first temizlik takip uygulaması: madde madde önce/sonra fotoğraf, eksik malzeme, hasar raporu ve paylaşılabilir PDF.",
-      en: "An offline-first cleaning-turnover app for short-term-rental hosts: before/after photos per checklist item, low-supply flags, damage reports, and a shareable PDF.",
-    },
-    tech: ["Expo", "Expo Router", "Supabase", "MMKV", "RevenueCat"],
-    platforms: ["ios", "android"],
-    accent: "#1B2436",
-    links: { github: "https://github.com/melihdikmen/vouch" },
-  },
-  {
-    slug: "streetshelf",
-    name: "StreetShelf",
-    status: "beta",
-    description: {
-      tr: "Mahalle ve site ölçeğinde eşya hediye etme, ödünç verme ve günlük kiralama ağı; ihtiyaç ilanı da açılabiliyor. Konuma ya da davet koduyla girilen kapalı gruplara göre ilanlar, ilan içinde mesajlaşma ve işlem kartları.",
-      en: "A hyper-local network to gift, lend or rent things to neighbours, or post what you need. Listings by distance or invite-only groups, with in-listing chat and transaction cards.",
-    },
-    tech: ["Expo SDK 57", "Expo Router", "React Native", "Supabase", "pgTAP"],
-    platforms: ["ios", "android"],
-    accent: "#0F766E",
-    links: { web: "https://streetshelf.app" },
-  },
-  {
     slug: "bardak-bardak",
     name: "Bardak Bardak",
     status: "wip",
-    description: {
-      tr: "Çay sıralama bulmacası: çayları bardaktan bardağa dök, her bardakta tek çeşit kalsın. Flutter ve Flame oyun motoruyla yazıldı, AdMob reklamlarıyla App Store ve Google Play'e hazırlanıyor.",
-      en: "A tea-sorting puzzle: pour tea from glass to glass until each holds one kind. Built with Flutter and the Flame engine, with AdMob ads, being prepared for the App Store and Google Play.",
-    },
-    tech: ["Flutter", "Flame", "Dart", "AdMob"],
-    platforms: ["ios", "android"],
-    accent: "#B91C1C",
+    description: { tr: "Çay sıralama bulmacası", en: "Tea-sorting puzzle" },
+    tech: ["Flutter"],
+    accent: "#b91c1c",
     links: {},
-  },
-  {
-    slug: "acentedefteri",
-    name: "AcenteDefteri",
-    status: "wip",
-    description: {
-      tr: "Küçük sigorta acenteleri için poliçe yenileme takibi. Yüklenen poliçe PDF'lerini AI ile ayrıştırıp müşteri ve yenileme tarihlerini otomatik çıkarıyor; ücretsiz kotalar dolunca sağlayıcılar arasında sırayla geçiyor.",
-      en: "Policy renewal tracking for small insurance agencies. Parses uploaded policy PDFs with AI to pull out customers and renewal dates, falling back across providers as free quotas run out.",
-    },
-    tech: ["React", "Vite", "TypeScript", "Supabase", "Edge Functions", "TanStack Query"],
-    platforms: ["web"],
-    accent: "#0E7490",
-    links: {},
-  },
-  {
-    slug: "agent-office",
-    name: "Agent Office",
-    status: "live",
-    description: {
-      tr: "Claude Code ajanlarından oluşan bir ekibi masaüstündeki piksel-art bir ofisten yöneten Electron uygulaması. Lider hedefi alt görevlere böler, ekip çalışır; her görev ancak kanıtıyla (typecheck, build, test) kapanır.",
-      en: "An Electron app that runs a team of Claude Code agents from a pixel-art office on your desktop. The lead splits the goal into tasks, the team works, and every task closes only with evidence (typecheck, build, tests).",
-    },
-    tech: ["Electron", "TypeScript", "Claude Code", "MCP"],
-    platforms: ["desktop"],
-    accent: "#4338CA",
-    links: { github: "https://github.com/melihdikmen/agent-office" },
   },
   {
     slug: "restosync",
     name: "RestoSync",
     status: "wip",
-    description: {
-      tr: "Masa siparişlerini gel-al, kurye ve teslimat platformu siparişleriyle tek akışta birleştiren restoran POS ve mutfak ekranı sistemi.",
-      en: "A restaurant POS and kitchen display system that merges dine-in orders with pickup, courier and delivery-platform orders in one flow.",
-    },
-    tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "TanStack Query"],
-    platforms: ["web"],
-    accent: "#7C3AED",
+    description: { tr: "Restoran POS ve mutfak ekranı", en: "Restaurant POS and kitchen display" },
+    tech: ["Next.js"],
+    accent: "#7c3aed",
     links: {},
   },
 ];

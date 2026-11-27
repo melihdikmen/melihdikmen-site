@@ -1,21 +1,26 @@
-export type SkillGroup = "mobile" | "ai" | "backend" | "database" | "tools";
+import type { Localized } from "@/i18n/config";
 
-export const skills: Record<SkillGroup, string[]> = {
-  mobile: [
-    "React Native",
-    "TypeScript",
-    "Flutter",
-    "Android (Java / Kotlin)",
-    "iOS (Swift)",
-    "Expo",
-    "Redux Toolkit",
-    "Zustand",
-    "React Navigation",
-    "Reanimated",
-    "Jitsi Meet / WebRTC",
-  ],
-  ai: ["AI-assisted development", "Claude Code", "Agentic coding workflows", "Prompt engineering", "Claude API"],
-  backend: [".NET Web API", "C#", "Node.js", "REST", "Firebase", "Supabase"],
-  database: ["Oracle PL/SQL", "PostgreSQL", "SQL", "MMKV", "SQLite"],
-  tools: ["Git", "GitHub Actions", "Jenkins", "EAS", "CodePush", "Sentry", "Smartlook", "Jest", "Testing Library", "Figma"],
-};
+export const skills: { group: Localized; items: Localized }[] = [
+  {
+    group: { tr: "AI", en: "AI" },
+    items: {
+      tr: "LLM API'leri, RAG, embedding, tool calling, agent, MCP, LLM eval, LLM-as-judge, guardrail",
+      en: "LLM APIs, RAG, embeddings, tool calling, agents, MCP, LLM evaluation, LLM-as-judge, guardrails",
+    },
+  },
+  {
+    group: { tr: "Backend", en: "Backend" },
+    items: {
+      tr: "Python, FastAPI, .NET Web API, PostgreSQL/pgvector, Supabase",
+      en: "Python, FastAPI, .NET Web API, PostgreSQL/pgvector, Supabase",
+    },
+  },
+  {
+    group: { tr: "Mobil", en: "Mobile" },
+    items: { tr: "React Native, TypeScript, Expo, Swift/Kotlin, Flutter", en: "React Native, TypeScript, Expo, Swift/Kotlin, Flutter" },
+  },
+  {
+    group: { tr: "Teslim", en: "Delivery" },
+    items: { tr: "Docker, GitHub Actions CI/CD, Google Cloud Run, Sentry, EAS", en: "Docker, GitHub Actions CI/CD, Google Cloud Run, Sentry, EAS" },
+  },
+];

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Script from "next/script";
-import { ThemeProvider } from "next-themes";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import { locales, isLocale, defaultLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 import { profile } from "@/data/profile";
@@ -10,11 +8,6 @@ import "../globals.css";
 const body = Inter({
   subsets: ["latin", "latin-ext"],
   variable: "--font-body",
-  display: "swap",
-});
-const mono = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -36,6 +29,7 @@ export async function generateMetadata({ params }: Pick<Props, "params">): Promi
     metadataBase: base,
     title: { default: dict.meta.title, template: `%s · ${profile.name}` },
     description: dict.meta.description,
+    keywords: ["AI Engineer", "Forward Deployed Engineer", "React Native", "RAG", "LLM"],
     alternates: {
       canonical: `/${locale}`,
       languages: { tr: "/tr", en: "/en", "x-default": `/${defaultLocale}` },
@@ -57,19 +51,8 @@ export default async function RootLayout({ children, params }: Props) {
   const { locale: raw } = await params;
   const locale: Locale = isLocale(raw) ? raw : defaultLocale;
   return (
-    <html
-      lang={locale}
-      suppressHydrationWarning
-      className={`${body.variable} ${mono.variable} h-full`}
-    >
-      <body className="min-h-full flex flex-col bg-bg text-fg">
-        <Script id="js-flag" strategy="beforeInteractive">
-          {`document.documentElement.classList.add('js')`}
-        </Script>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
-          {children}
-        </ThemeProvider>
-      </body>
+    <html lang={locale} className={body.variable}>
+      <body>{children}</body>
     </html>
   );
 }
