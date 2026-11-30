@@ -141,7 +141,7 @@ export function Portfolio({ locale, dict }: Props) {
     <div className="shell">
       <header className="side">
         {profile.photo ? (
-          <Image className="photo" src={profile.photo} alt={dict.hero.photoAlt} width={124} height={124} priority />
+          <Image className="photo" src={profile.photo} alt={dict.hero.photoAlt} width={124} height={124} loading="eager" />
         ) : (
           <div className="photo" aria-hidden>
             {initials}

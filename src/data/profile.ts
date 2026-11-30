@@ -15,7 +15,7 @@ export const profile = {
     mobile: "/cv/Melih-Dikmen-CV-Mobile.pdf",
   },
   /** Fotoğraf: dosyayı public/ altına koyup yolunu yaz (ör. "/melih.jpg"). Boşsa baş harfler gösterilir. */
-  photo: "",
+  photo: "/melih-dikmen.jpg",
   social: {
     github: "https://github.com/melihdikmen",
     linkedin: "https://www.linkedin.com/in/melih-dikmen-79669a119/",
